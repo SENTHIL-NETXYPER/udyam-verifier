@@ -1,6 +1,7 @@
 import sys
 import io
-
+import os
+import uvicorn
 # Ensure UTF-8 output encoding for terminals that default to CP1252 (e.g. Windows)
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -97,10 +98,14 @@ def run_cli():
         if not res["success"]:
             sys.exit(1)
     else:
-        # Otherwise, launch the FastAPI server using Uvicorn
-        import uvicorn
-        print("🚀 Starting Udyam Verifier web interface at http://127.0.0.1:8000")
-        uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
+        port = int(os.environ.get("PORT", 8000))
+        print(f"🚀 Starting Udyam Verifier web interface on port {port}")
+
+    uvicorn.run(
+        "main:app",
+        host="0.0.0.0",
+        port=port
+    )
 
 if __name__ == "__main__":
     run_cli()
