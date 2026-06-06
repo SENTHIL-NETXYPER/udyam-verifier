@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Report - Udyam Registration Verifier</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main>
+        <div class="glass-card">
+            <h1>Verification Report</h1>
+            <p class="subtitle">Official Verification Query Results</p>
+
+            <div class="results-grid">
+                <!-- Status Banner -->
+                {% if "FULLY VERIFIED" in verdict %}
+                <div class="status-banner success">
+                    <span>🎉 FULLY VERIFIED</span>
+                    <span class="status-label">Udyam Registration is fully matched</span>
+                </div>
+                {% elif "PARTIALLY" in verdict %}
+                <div class="status-banner warning">
+                    <span>⚠️ PARTIALLY VERIFIED</span>
+                    <span class="status-label">Some details matched, others did not</span>
+                </div>
+                {% elif "VERIFIED" in verdict %}
+                <div class="status-banner success">
+                    <span>✅ VERIFIED</span>
+                    <span class="status-label">Udyam Registration exists & is valid</span>
+                </div>
+                {% else %}
+                <div class="status-banner danger">
+                    <span>❌ NOT VERIFIED / ERROR</span>
+                    <span class="status-label">Verification failed or details mismatched</span>
+                </div>
+                {% endif %}
+
+                <!-- Verification details -->
+                <div class="details-list">
+                    <div class="detail-row">
+                        <span class="detail-label">Udyam Number</span>
+                        <span class="detail-value" style="font-family: monospace; font-weight: 600;">{{ udyam_no }}</span>
+                    </div>
+
+                    {% if company_name %}
+                    <div class="detail-row">
+                        <span class="detail-label">Company Name Check</span>
+                        <span class="detail-value">{{ company_status }}</span>
+                    </div>
+                    {% endif %}
+
+                    {% if email %}
+                    <div class="detail-row">
+                        <span class="detail-label">Email Match Check</span>
+                        <span class="detail-value">{{ email_status }}</span>
+                    </div>
+                    {% endif %}
+
+                    {% if error %}
+                    <div class="detail-row">
+                        <span class="detail-label">Error Code</span>
+                        <span class="detail-value" style="color: var(--accent-rose);">{{ error }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Text Extraction Area -->
+                {% if raw_text %}
+                <div class="terminal-block">
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <div class="terminal-dot"></div>
+                            <div class="terminal-dot"></div>
+                            <div class="terminal-dot"></div>
+                        </div>
+                        <span>EXTRACTED CERTIFICATE TEXT</span>
+                    </div>
+                    <div class="terminal-content" id="terminal-log">
+{{ raw_text }}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <a href="/" class="btn-secondary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                <span>Verify Another Udyam</span>
+            </a>
+        </div>
+    </main>
+
+    <script>
+        // Scroll terminal to top to make it look clean
+        const terminal = document.getElementById('terminal-log');
+        if (terminal) {
+            terminal.scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
