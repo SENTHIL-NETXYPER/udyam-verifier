@@ -30,6 +30,26 @@ app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="stat
 async def home(request: Request):
     return templates.TemplateResponse(request=request, name="index.html")
 
+@app.get("/", response_class=HTMLResponse)
+async def home(request: Request):
+    return templates.TemplateResponse(request=request, name="index.html")
+
+@app.get("/health")
+def health():
+    return {
+        "status": "ok",
+        "message": "API is working"
+    }
+@app.get("/playwright-test")
+def playwright_test():
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        browser.close()
+
+    return {"status": "playwright working"}
+            
 @app.post("/verify", response_class=HTMLResponse)
 async def verify(
     request: Request,
